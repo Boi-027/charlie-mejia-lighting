@@ -7,197 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #111;
-            color: #fff;
-            font-family: 'Roboto', sans-serif;
-        }
-
-        /* Top Navigation Header */
-        header {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo-text {
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: #fffde6;
-            text-transform: uppercase;
-            text-decoration: none;
-        }
-        nav a {
-            color: #fffde6;
-            text-decoration: none;
-            margin-left: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-        nav a:hover { color: #d6336c; }
-
-        /* Big Widescreen Show Banner at Top */
-        .show-hero {
-            width: 100%;
-            height: 400px; 
-            position: relative;
-            overflow: hidden;
-        }
-        .show-hero img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 8%; /* Retained your custom vertical crop */
-        }
-        .show-hero .overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to top, #111 0%, rgba(17,17,17,0.4) 70%, rgba(0,0,0,0.2) 100%);
-        }
-
-        /* Main Content Section */
-        .content-container {
-            max-width: 1200px;
-            margin: -50px auto 100px auto; 
-            padding: 0 20px;
-            position: relative;
-            z-index: 2;
-        }
-        .back-link {
-            display: inline-block;
-            color: #d6336c;
-            text-decoration: none;
-            font-weight: 700;
-            margin-bottom: 25px;
-            letter-spacing: 0.5px;
-        }
-        .back-link:hover { text-decoration: underline; }
-
-        /* Unified Stacked Left-Aligned Credits */
-        .credit-header {
-            margin-bottom: 40px;
-        }
-        h1 {
-            font-size: 2.8rem;
-            color: #fff;
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 5px;
-        }
-        .company-sub {
-            font-size: 1.3rem;
-            color: #ccc;
-            margin-bottom: 30px;
-        }
-        .creative-credits {
-            font-size: 0.95rem;
-            color: #ccc;
-            line-height: 1.6;
-        }
-        .credit-item {
-            margin-bottom: 4px;
-        }
-        .credit-role {
-            font-weight: 700;
-            color: #fff;
-        }
-        .credit-name {
-            color: #ccc;
-        }
-
-        /* Stacked Photo Credits Style */
-        .photo-credits {
-            margin-top: 15px;
-        }
-
-        /* Three Column Grid Gallery Layout */
-        .gallery-section h3 {
-            color: #fff;
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .image-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            background-color: #1a1a1a;
-            cursor: zoom-in;
-            aspect-ratio: 4 / 3;
-        }
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s;
-        }
-        .gallery-item:hover img {
-            transform: scale(1.03);
-        }
-
-        /* Fullscreen Lightbox Overlay Component */
-        .lightbox-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.95);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-            cursor: zoom-out;
-        }
-        .lightbox-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .lightbox-overlay img {
-            max-width: 90%;
-            max-height: 85%;
-            object-fit: contain;
-            border-radius: 4px;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
-            transform: scale(0.95);
-            transition: transform 0.3s ease;
-        }
-        .lightbox-overlay.active img {
-            transform: scale(1);
-        }
-
-        /* Mobile Layout Adjustments */
-        @media (max-width: 768px) {
-            .image-grid {
-                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -211,11 +21,11 @@
     </header>
 
     <div class="show-hero">
-        <img src="marisol/marisol%20(1).JPG" alt="Marisol Hero">
+        <img src="img/marisol/2.webp" srcset="img/marisol/2-sm.webp 800w, img/marisol/2.webp 2000w" sizes="100vw" alt="" fetchpriority="high" style="object-position: center 60%;">
         <div class="overlay"></div>
     </div>
 
-    <div class="content-container">
+    <main class="content-container">
         <a href="portfolio.html" class="back-link">← Back to Portfolio</a>
         
         <div class="credit-header">
@@ -236,49 +46,24 @@
         <div class="gallery-section">
             <h3>Production Gallery</h3>
             <div class="image-grid" id="production-gallery">
+                <a href="img/marisol/1.webp" style="--r: 0.667"><img src="img/marisol/1-sm.webp" alt="Marisol production photo 1" loading="lazy"></a>
+                <a href="img/marisol/2.webp" style="--r: 1.501"><img src="img/marisol/2-sm.webp" alt="Marisol production photo 2" loading="lazy"></a>
+                <a href="img/marisol/3.webp" style="--r: 1.501"><img src="img/marisol/3-sm.webp" alt="Marisol production photo 3" loading="lazy"></a>
+                <a href="img/marisol/4.webp" style="--r: 0.667"><img src="img/marisol/4-sm.webp" alt="Marisol production photo 4" loading="lazy"></a>
+                <a href="img/marisol/5.webp" style="--r: 0.667"><img src="img/marisol/5-sm.webp" alt="Marisol production photo 5" loading="lazy"></a>
+                <a href="img/marisol/6.webp" style="--r: 0.667"><img src="img/marisol/6-sm.webp" alt="Marisol production photo 6" loading="lazy"></a>
+                <a href="img/marisol/7.webp" style="--r: 0.667"><img src="img/marisol/7-sm.webp" alt="Marisol production photo 7" loading="lazy"></a>
+                <a href="img/marisol/8.webp" style="--r: 1.501"><img src="img/marisol/8-sm.webp" alt="Marisol production photo 8" loading="lazy"></a>
+                <a href="img/marisol/9.webp" style="--r: 1.501"><img src="img/marisol/9-sm.webp" alt="Marisol production photo 9" loading="lazy"></a>
             </div>
         </div>
-    </div>
+    </main>
 
-    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
-        <img id="lightbox-img" src="" alt="Enlarged View">
-    </div>
-
-    <script>
-        const galleryContainer = document.getElementById('production-gallery');
-        const totalImages = 9; // Scaled up to catch all 9 production photos
-
-        // Automatically loops from marisol (1).JPG up to marisol (9).JPG
-        for (let i = 1; i <= totalImages; i++) {
-            const rawFilename = `marisol (${i}).JPG`;
-            const safePath = `marisol/${encodeURIComponent(rawFilename)}`;
-
-            const item = document.createElement('div');
-            item.className = 'gallery-item';
-            item.innerHTML = `<img src="${safePath}" alt="Marisol Production Shot ${i}" loading="lazy">`;
-            
-            galleryContainer.appendChild(item);
-        }
-
-        // --- LIGHTBOX INTERACTIVE COMPONENT CLICK LOGIC ---
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        document.getElementById('production-gallery').addEventListener('click', function(e) {
-            const clickedImg = e.target.closest('img');
-            
-            if (clickedImg) {
-                lightboxImg.src = clickedImg.src;
-                lightboxImg.alt = clickedImg.alt;
-                lightbox.classList.add('active');
-            }
-        });
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            setTimeout(() => { lightboxImg.src = ""; }, 300);
-        }
-    </script>
+    <dialog id="lightbox" aria-label="Enlarged photo">
+        <img alt="">
+        <button type="button" aria-label="Close">&times;</button>
+    </dialog>
+    <script src="gallery.js"></script>
 
 </body>
 </html>

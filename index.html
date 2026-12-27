@@ -47,6 +47,14 @@
             opacity: 1;
         }
 
+        /* Darkens the photos so the title stays readable */
+        .slideshow::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+        }
+
         /* Centering overlay banner (Transparent) */
         .banner {
             position: absolute;
@@ -62,8 +70,7 @@
         }
 
         .banner h1 {
-            font-size: 3.2vw; /* Scales smoothly relative to window width */
-            min-font-size: 24px; /* Fallback baseline */
+            font-size: clamp(1.6rem, 3.2vw, 3.5rem);
             font-weight: 700;
             letter-spacing: 3px;
             color: #fffde6;
@@ -113,18 +120,18 @@
 <body>
 
     <div class="slideshow">
-        <img src="https://lh3.googleusercontent.com/u/0/d/1V0ndiCMSeoHj7i0A8lwvshe4noPjYnb8" class="slide active">
-        <img src="https://lh3.googleusercontent.com/u/0/d/1pbyO7upesF9vk3e6aSUuAE_U6lK0fff6" class="slide">
-        <img src="https://lh3.googleusercontent.com/u/0/d/10HAjxLVtvOJFLe7pKiUL4nfSv4qMsT0O" class="slide">
-        <img src="https://lh3.googleusercontent.com/u/0/d/1e5atv0gVhnggnb88GhfNE12Ft_dw5fs4" class="slide">
-        <img src="https://lh3.googleusercontent.com/u/0/d/1Uffy3MlfmWsbOpunBa9BQ0LP6pPp1FIQ" class="slide">
-        <img src="https://lh3.googleusercontent.com/u/0/d/1bTW0gOIjYPTEMVTOJROZv6300OCF6ZRl" class="slide">
-        <img src="https://lh3.googleusercontent.com/u/0/d/1u_BgE_goMVSbX1QOg7E3tQyjrbcRRuzR" class="slide">
-        <img src="https://lh3.googleusercontent.com/u/0/d/11CFsv6vW9H-vfGI0OCJwvWAnF7gfV9wc" class="slide">
-        <img src="https://lh3.googleusercontent.com/u/0/d/1klVgTR82laZU7aQwlfiUc2Opw9SLzn5e" class="slide">
-        <img src="https://lh3.googleusercontent.com/u/0/d/1WGhmlLVxR0q1T2_0EUxNCG42jR-fTOmp" class="slide">
-        <img src="https://lh3.googleusercontent.com/u/0/d/1lpTHf5bp4PrO9QHUmN63Ji9GL81ogjA4" class="slide">
-        <img src="https://lh3.googleusercontent.com/u/0/d/1TZVtRFwARhYS3Q2ib5WA-jSCtNRVNvcj" class="slide">
+        <img src="img/assemblage-monsters/2.webp" alt="" class="slide active" fetchpriority="high">
+        <img data-src="img/annie/24.webp" alt="" class="slide">
+        <img data-src="https://lh3.googleusercontent.com/u/0/d/10HAjxLVtvOJFLe7pKiUL4nfSv4qMsT0O" alt="" class="slide">
+        <img data-src="https://lh3.googleusercontent.com/u/0/d/1e5atv0gVhnggnb88GhfNE12Ft_dw5fs4" alt="" class="slide">
+        <img data-src="img/christmas-story/2.webp" alt="" class="slide">
+        <img data-src="img/henry-iv/2.webp" alt="" class="slide">
+        <img data-src="img/peter-starcatcher/2.webp" alt="" class="slide">
+        <img data-src="https://lh3.googleusercontent.com/u/0/d/11CFsv6vW9H-vfGI0OCJwvWAnF7gfV9wc" alt="" class="slide" style="transform: scale(1.15);">
+        <img data-src="img/government-inspector/1.webp" alt="" class="slide">
+        <img data-src="https://lh3.googleusercontent.com/u/0/d/1WGhmlLVxR0q1T2_0EUxNCG42jR-fTOmp" alt="" class="slide">
+        <img data-src="img/both-eyes-open/2.webp" alt="" class="slide">
+        <img data-src="img/both-eyes-open/5.webp" alt="" class="slide">
     </div>
 
     <div class="banner">
@@ -141,13 +148,26 @@
         let currentSlide = 0;
         const slideInterval = 4000; 
 
-        function nextSlide() {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + 1) % slides.length;
-            slides[currentSlide].classList.add('active');
+        // Only the next photo is downloaded ahead of time, once the current one is in
+        function preload(i) {
+            const slide = slides[i];
+            if (!slide.src) slide.src = slide.dataset.src;
         }
 
-        setInterval(nextSlide, slideInterval);
+        function nextSlide() {
+            const next = (currentSlide + 1) % slides.length;
+            preload(next);
+            if (!slides[next].complete) return;
+            slides[currentSlide].classList.remove('active');
+            slides[next].classList.add('active');
+            currentSlide = next;
+            preload((next + 1) % slides.length);
+        }
+
+        window.addEventListener('load', () => {
+            preload(1);
+            setInterval(nextSlide, slideInterval);
+        });
     </script>
 </body>
 </html>

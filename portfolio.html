@@ -7,168 +7,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Base page reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #111;
-            color: #fff;
-            font-family: 'Roboto', sans-serif;
-            padding: 40px 20px;
-        }
-
-        /* Top Navigation Header */
-        header {
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo-text {
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: #fffde6;
-            text-transform: uppercase;
-        }
-        nav a {
-            color: #fffde6;
-            text-decoration: none;
-            margin-left: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-        nav a:hover { 
-            color: #d6336c; 
-        }
-
-        /* Page Title */
-        h1.page-title {
-            max-width: 1200px;
-            margin: 0 auto 30px auto;
-            color: #fffde6;
-            font-size: 2rem;
-            letter-spacing: 1px;
-            font-weight: 700;
-        }
-
-        /* Up and Down Layout Container */
-        .portfolio-list {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column; /* Stacks items vertically */
-            gap: 24px; /* Vertical gap between rows */
-        }
-
-        /* Individual Widescreen Banner Rows */
-        .portfolio-banner {
-            position: relative;
-            width: 100%;
-            height: 350px; /* Adjust row height here */
-            overflow: hidden;
-            border-radius: 6px;
-            cursor: pointer;
-            display: block;
-            text-decoration: none;
-        }
-
-        /* Images stretch completely across the banner */
-        .portfolio-banner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            /* Default fallback alignment */
-            object-position: center center; 
-            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        /* Smooth dark overlay gradient to make text pop over variable lighting images */
-        .portfolio-banner .overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0) 100%);
-            transition: background 0.3s;
-        }
-
-        /* Bottom-left text alignment styling */
-        .portfolio-banner .project-info {
-            position: absolute;
-            bottom: 35px;
-            left: 40px;
-            z-index: 2;
-        }
-
-        .portfolio-banner h2 {
-            font-size: 2rem;
-            color: #fffde6;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-            font-weight: 700;
-            text-shadow: 1px 1px 10px rgba(0,0,0,0.5);
-        }
-
-        .portfolio-banner p {
-            font-size: 1rem;
-            color: #ccc;
-            letter-spacing: 0.5px;
-            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
-        }
-
-        /* Interaction Effects */
-        .portfolio-banner:hover img {
-            transform: scale(1.02); /* Slight immersive zoom */
-        }
-        
-        .portfolio-banner:hover .overlay {
-            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.1) 100%);
-        }
-
-        /* Adjusts banner sizes gracefully on mobile devices */
-        @media (max-width: 768px) {
-            .portfolio-banner {
-                height: 220px;
-            }
-            .portfolio-banner .project-info {
-                left: 20px;
-                bottom: 20px;
-            }
-            .portfolio-banner h2 {
-                font-size: 1.5rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
-        <div class="logo-text">Charlie Anthony Mejia</div>
+        <a href="index.html" class="logo-text">Charlie Anthony Mejia</a>
         <nav>
-            <a href="index.html">Home</a>
+            <a href="portfolio.html" aria-current="page">Portfolio</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
         </nav>
     </header>
     
+    <main>
     <h1 class="page-title">Portfolio</h1>
 
     <div class="portfolio-list">
 
         <a href="annie.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1LbuBQ8s8c5AIdRe3EUYxDbKegM68v3tg" alt="Annie" style="object-position: center 20%;">
-            <div class="overlay"></div>
+            <img src="img/annie/24.webp" srcset="img/annie/24-sm.webp 800w, img/annie/24.webp 2000w" sizes="100vw" alt="" style="object-position: center 20%;">
             <div class="project-info">
                 <h2>Annie</h2>
                 <p>Berkeley Playhouse</p>
@@ -176,8 +34,7 @@
         </a>
 
         <a href="both-eyes-open.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1mdeRnZXp4sJbqAD0nxtCE95DSUyoNwEd" alt="Both Eyes Open" style="object-position: center 20%;">
-            <div class="overlay"></div>
+            <img src="img/both-eyes-open/5.webp" srcset="img/both-eyes-open/5-sm.webp 800w, img/both-eyes-open/5.webp 1500w" sizes="(max-width: 768px) 100vw, 50vw" alt="" style="object-position: center 20%;">
             <div class="project-info">
                 <h2>Both Eyes Open</h2>
                 <p>A New Performance Traditions</p>
@@ -185,8 +42,7 @@
         </a>
 
         <a href="dash-akol.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1V5tHbexO33PCfwThvlmbyLssEFc9SU7N" alt="Dash Akol" style="object-position: center 20%;">
-            <div class="overlay"></div>
+            <img src="img/dash-akol/2.webp" srcset="img/dash-akol/2-sm.webp 800w, img/dash-akol/2.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="" style="object-position: center 20%;" loading="lazy">
             <div class="project-info">
                 <h2>Dash Akol: According to Marjan (Part 1)</h2>
                 <p>Hamid and Christina Moghadam Program in Iranian Studies</p>
@@ -194,8 +50,7 @@
         </a>
 
         <a href="rent.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1g4quCBrlhLJOG57m0va-wBe8DqOfDDdy" alt="RENT">
-            <div class="overlay"></div>
+            <img src="img/rent/2.webp" srcset="img/rent/2-sm.webp 800w, img/rent/2.webp 2000w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy">
             <div class="project-info">
                 <h2>RENT (School Edition)</h2>
                 <p>Berkeley Playhouse</p>
@@ -203,8 +58,7 @@
         </a>
 
         <a href="christmas-story.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1VrW1Sh96RLfNZb6mswVjREPMrOY5yuQG" alt="Every Christmas Story Ever Told">
-            <div class="overlay"></div>
+            <img src="img/christmas-story/2.webp" srcset="img/christmas-story/2-sm.webp 800w, img/christmas-story/2.webp 2000w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy">
             <div class="project-info">
                 <h2>Every Christmas Story Ever Told (And Then Some!)</h2>
                 <p>Town Hall Theatre</p>
@@ -212,8 +66,7 @@
         </a>
 
         <a href="henry-iv.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1Zw0xNyhggkibgiaRZvZyXzYMsJDKtRZw" alt="Henry IV" style="object-position: center 23%;">
-            <div class="overlay"></div>
+            <img src="img/henry-iv/16.webp" srcset="img/henry-iv/16-sm.webp 677w, img/henry-iv/16.webp 903w" sizes="(max-width: 768px) 100vw, 50vw" alt="" style="object-position: center 23%;" loading="lazy">
             <div class="project-info">
                 <h2>Henry IV</h2>
                 <p>Marin Academy</p>
@@ -221,8 +74,7 @@
         </a>
 
         <a href="peter-starcatcher.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1SuJ74b7Knta7e66_Q2S5MDzESpTo1haB" alt="Peter and the Starcatcher" style="object-position: center 20%;">
-            <div class="overlay"></div>
+            <img src="img/peter-starcatcher/2.webp" srcset="img/peter-starcatcher/2-sm.webp 800w, img/peter-starcatcher/2.webp 2000w" sizes="(max-width: 768px) 100vw, 50vw" alt="" style="object-position: center 20%;" loading="lazy">
             <div class="project-info">
                 <h2>Peter and the Starcatcher</h2>
                 <p>Head Royce School</p>
@@ -230,8 +82,7 @@
         </a>
 
         <a href="government-inspector.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1qqAW1TO-dmY_dKlpyQQg5cAEvzCs3gCb" alt="The Government Inspector">
-            <div class="overlay"></div>
+            <img src="img/government-inspector/1.webp" srcset="img/government-inspector/1-sm.webp 800w, img/government-inspector/1.webp 2000w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy">
             <div class="project-info">
                 <h2>The Government Inspector</h2>
                 <p>Marin Academy</p>
@@ -239,8 +90,7 @@
         </a>
 
         <a href="assemblage-monsters.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1MW-AjoOoXYnNI9pLHx-luGhmWOhQ-OK0" alt="Assemblage of Monsters">
-            <div class="overlay"></div>
+            <img src="img/assemblage-monsters/2.webp" srcset="img/assemblage-monsters/2-sm.webp 800w, img/assemblage-monsters/2.webp 2000w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy">
             <div class="project-info">
                 <h2>Assemblage of Monsters</h2>
                 <p>13th Floor Theater</p>
@@ -248,8 +98,7 @@
         </a>
 
         <a href="marisol.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1F9D0kWAU7Zsc6maKUNIRHHcBCqd6U6_y" alt="Marisol">
-            <div class="overlay"></div>
+            <img src="img/marisol/2.webp" srcset="img/marisol/2-sm.webp 800w, img/marisol/2.webp 2000w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy">
             <div class="project-info">
                 <h2>Marisol</h2>
                 <p>San Francisco State University</p>
@@ -257,8 +106,7 @@
         </a>
 
         <a href="color-world.html" class="portfolio-banner">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1CvnqjUw-aX4CW3Y3RJTR9aR_L9JFLeTn" alt="Color Your World" style="object-position: center 20%;">
-            <div class="overlay"></div>
+            <img src="img/color-world/2.webp" srcset="img/color-world/2-sm.webp 800w, img/color-world/2.webp 2000w" sizes="(max-width: 768px) 100vw, 50vw" alt="" style="object-position: center 20%;" loading="lazy">
             <div class="project-info">
                 <h2>Color Your World</h2>
                 <p>San Francisco State University</p>
@@ -266,6 +114,7 @@
         </a>
 
     </div>
+    </main>
 
 </body>
 </html>
